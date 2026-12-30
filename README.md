@@ -88,7 +88,6 @@ Node cannot draw a canvas, so `CDC.generate()` and `CDCscanner.scan()` need a br
 </script>
 ```
 
-The same result is also sent as a `cdc:result` event on the container element. Replace `YOUR-USER` with your GitHub user name, or use the files directly from your site.
 
 The camera works on https pages and on localhost only.
 
