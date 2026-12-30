@@ -65,9 +65,9 @@ Node cannot draw a canvas, so `CDC.generate()` and `CDCscanner.scan()` need a br
 ```html
 <div id="scanner"></div>
 
-<script src="https://cdn.jsdelivr.net/gh/HareeshKumarSharma/CDC-Custom-Dynamic-Code@main/src/cdc-codec.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/HareeshKumarSharma/CDC-Custom-Dynamic-Code@main/src/CDC.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/HareeshKumarSharma/CDC-Custom-Dynamic-Codemain/src/CDCscanner.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/HareeshKumarSharma/CDC-Custom-Dynamic-Code-@main/src/cdc-codec.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/HareeshKumarSharma/CDC-Custom-Dynamic-Code-@main/src/CDC.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/HareeshKumarSharma/CDC-Custom-Dynamic-Code-@main/src/CDCscanner.js"></script>
 <script>
   const scanner = CDCscanner.mount(document.getElementById("scanner"), {
     autoStart: false,           // browsers need a click before the camera starts
