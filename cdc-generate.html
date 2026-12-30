@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDC — Generate a code</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#10131d;color:#f4f6fb}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+h1{margin:0 0 4px;font-size:26px}
+.lead{color:#a3adc2;margin:0 0 22px;line-height:1.5}
+section{background:#171c28;border:1px solid #2c3649;border-radius:14px;padding:18px}
+label{display:block;margin:12px 0 5px;font-size:12px;font-weight:700;color:#dbe1ee}
+input,select,textarea{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid #364156;background:#0e1320;color:#f4f6fb;font:inherit}
+textarea{min-height:80px}
+.check{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px}
+.check input{width:auto}
+.check label{margin:0}
+button{margin:14px 8px 0 0;padding:9px 15px;border:0;border-radius:9px;background:#c7bdff;color:#171326;font-weight:700;cursor:pointer}
+button.alt{background:#2a3347;color:#f4f6fb}
+button:disabled{opacity:.5;cursor:default}
+#out canvas{display:block;max-width:100%;border-radius:10px;margin-top:14px;background:#fff}
+.note{color:#a3adc2;font-size:12px;line-height:1.5;margin-top:10px}
+#info{margin-top:10px;font-size:13px;color:#a3adc2;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main>
+<h1>Generate a code</h1>
+<p class="lead">Type text, a link, a Wi-Fi network or a phone number, or choose an image or GIF. The code is made in your browser.</p>
+<section>
+<label for="text">Content</label>
+<textarea id="text" placeholder="https://example.com"></textarea>
+<label for="file">Image or GIF (optional)</label>
+<input id="file" type="file" accept="image/*">
+<label for="type">Type (leave empty to detect)</label>
+<select id="type">
+<option value="">Detect automatically</option>
+<option value="text">Text</option>
+<option value="url">Web link</option>
+<option value="contact">Contact number</option>
+<option value="wifi">Wi-Fi</option>
+</select>
+<div class="check"><input id="logo" type="checkbox" checked><label for="logo">Leave a logo area in the centre</label></div>
+<button id="make">Make code</button>
+<div id="out"></div>
+<div id="info"></div>
+<label for="logoFile">Logo for the centre (after making the code)</label>
+<input id="logoFile" type="file" accept="image/*">
+<button id="save" class="alt" disabled>Save as PNG</button>
+<p class="note">Images and GIFs are compressed automatically and restored exactly when they fit. A larger picture is reduced to fit, and the scanner reports <code>reduced: true</code>.</p>
+</section>
+</main>
+<script src="src/cdc-codec.js"></script>
+<script src="src/CDC.js"></script>
+<script>const $ = (id) => document.getElementById(id);
+let made = null;
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(",")[1]);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+}
+
+$("make").addEventListener("click", async () => {
+  try {
+    const file = $("file").files[0];
+    const data = file
+      ? await fileToBase64(file)
+      : CDC.bytesToBase64(new TextEncoder().encode($("text").value));
+    const canvas = await CDC.generate({
+      data,
+      type: $("type").value || undefined,
+      logo_place: $("logo").checked,
+      timestamp: new Date(),
+      canvas_width: 1000,
+      canvas_height: 1000
+    });
+    made = canvas;
+    $("out").replaceChildren(canvas);
+    $("save").disabled = false;
+    $("info").textContent = "Made " + (canvas.cdc.type) + " code" + (canvas.cdc.coded ? " (compressed)" : "") + ". Print it at 8 cm or larger.";
+  } catch (e) {
+    alert("Could not make the code: " + e.message);
+  }
+});
+
+$("logoFile").addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  if (!file || !made) return alert("Make a code first.");
+  await CDC.placeLogo(made, URL.createObjectURL(file));
+});
+
+$("save").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.href = CDC.toDataURL(made);
+  a.download = "cdc-code.png";
+  a.click();
+});
+</script>
+</body>
+</html>

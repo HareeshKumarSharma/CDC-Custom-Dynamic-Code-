@@ -1,0 +1,15 @@
+{
+  "name": "cdc-code",
+  "version": "1.0.0",
+  "description": "CDC (Custom Dynamic Code): a single-frame visual code for text, links, Wi-Fi, contacts, images and GIFs, with a reserved logo area. Generate a canvas from base64 data, and scan it back.",
+  "main": "src/CDC.js",
+  "files": ["src", "cdc-generate.html", "cdc-scan.html", "README.md", "LICENSE"],
+  "keywords": ["qr", "code", "barcode", "canvas", "scanner", "logo", "gif", "image", "reed-solomon"],
+  "author": "Hareesh Kumar Sharma",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/codec.test.js && node tests/api.test.js"
+  },
+  "engines": { "node": ">=18" }
+}
